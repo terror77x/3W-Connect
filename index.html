@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3W Connect | Win・Win・Win のビジネスを。</title>
+    <meta name="description" content="カナダとカリフォルニアで、現地に住む私が海外ビジネスの「人・会社・価値」を繋ぎます。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&family=Noto+Serif+JP:wght@400;600&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#1A2530',
+                        charcoal: '#2C2C2C',
+                        gold: '#D4AF37',
+                        beige: '#E6E2DD',
+                        offwhite: '#FDFBF7',
+                    },
+                    fontFamily: {
+                        heading: ['"Cormorant Garamond"', '"Noto Serif JP"', 'serif'],
+                        body: ['"Inter"', '"Zen Kaku Gothic New"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widest: '.15em',
+                        superwide: '.25em'
+                    },
+                    lineHeight: {
+                        loose: '2.0',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1A2530;
+            overflow-x: hidden;
+        }
+
+        /* Fluid Typography & Spacing */
+        .section-padding {
+            padding-top: clamp(6rem, 12vw, 12rem);
+            padding-bottom: clamp(6rem, 12vw, 12rem);
+        }
+        
+        .px-fluid {
+            padding-left: clamp(1.5rem, 5vw, 6rem);
+            padding-right: clamp(1.5rem, 5vw, 6rem);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transition: opacity 1.5s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+        }
+
+        /* Parallax Image Wrapper */
+        .parallax-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        .parallax-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 130%; /* extra height for movement */
+            object-fit: cover;
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        /* UI Elements */
+        .deco-line {
+            width: 1px;
+            height: 100px;
+            background-color: #D4AF37;
+            margin: 0 auto;
+        }
+        
+        .horizontal-line {
+            height: 1px;
+            width: clamp(50px, 10vw, 150px);
+            background-color: #D4AF37;
+        }
+
+        .btn-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem 3rem;
+            color: #1A2530;
+            font-family: "Inter", "Zen Kaku Gothic New", sans-serif;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            background-color: transparent;
+            border: 1px solid #1A2530;
+            overflow: hidden;
+            transition: color 0.5s ease;
+            z-index: 1;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1A2530;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            color: #FDFBF7;
+        }
+
+        .btn-primary:hover::before {
+            transform: scaleY(1);
+            transform-origin: top;
+        }
+        
+        .btn-gold {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .btn-gold::before {
+            background-color: #D4AF37;
+        }
+        .btn-gold:hover {
+            color: #FDFBF7;
+        }
+
+        /* Custom List */
+        .custom-list {
+            position: relative;
+            padding-left: clamp(2rem, 4vw, 3rem);
+        }
+        .custom-list::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: #E6E2DD;
+        }
+        .custom-list li {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        .custom-list li:last-child {
+            padding-bottom: 0;
+        }
+        .custom-list li::before {
+            content: '';
+            position: absolute;
+            left: calc(-1 * clamp(2rem, 4vw, 3rem));
+            top: 1rem;
+            width: clamp(1rem, 2vw, 1.5rem);
+            height: 1px;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .custom-list li:hover::before {
+            width: calc(clamp(1rem, 2vw, 1.5rem) + 10px);
+        }
+
+        /* Navbar active state styling */
+        #header.scrolled {
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #E6E2DD;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .text-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        /* Utility for asymmetrical offsetting */
+        .offset-right {
+            margin-right: -5vw;
+        }
+        .offset-left {
+            margin-left: -5vw;
+        }
+        @media (max-width: 768px) {
+            .offset-right, .offset-left {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body class="font-body text-midnight antialiased">
+    
+    <!-- Header -->
+    <header id="header" class="fixed w-full top-0 left-0 z-50 py-6 px-fluid flex justify-between items-center transition-all duration-500">
+        <a href="#" class="font-heading text-2xl tracking-widest text-midnight">3W Connect</a>
+        
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex gap-12 font-body text-xs tracking-superwide uppercase">
+            <a href="#concept" class="hover:text-gold transition-colors duration-300">Concept</a>
+            <a href="about.html" class="hover:text-gold transition-colors duration-300">About</a>
+            <a href="story.html" class="hover:text-gold transition-colors duration-300">Story</a>
+            <a href="services.html" class="hover:text-gold transition-colors duration-300">Services</a>
+            <a href="contact.html" class="hover:text-gold transition-colors duration-300">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Btn -->
+        <button id="mobile-menu-btn" class="md:hidden flex flex-col gap-[6px] focus:outline-none z-50">
+            <span class="block w-8 h-[1px] bg-midnight transition-transform duration-300 origin-right"></span>
+            <span class="block w-8 h-[1px] bg-midnight transition-opacity duration-300"></span>
+            <span class="block w-8 h-[1px] bg-midnight transition-transform duration-300 origin-right"></span>
+        </button>
+    </header>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-nav" class="fixed inset-0 bg-offwhite z-40 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+        <nav class="flex flex-col gap-10 text-center font-heading text-2xl tracking-widest">
+            <a href="#concept" class="mobile-link hover:text-gold transition-colors">Concept</a>
+            <a href="about.html" class="mobile-link hover:text-gold transition-colors">About</a>
+            <a href="story.html" class="mobile-link hover:text-gold transition-colors">Story</a>
+            <a href="services.html" class="mobile-link hover:text-gold transition-colors">Services</a>
+            <a href="contact.html" class="mobile-link hover:text-gold transition-colors">Contact</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center px-fluid pt-24 pb-12 overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-40">
+                <!-- Subtle noise or texture could go here -->
+            </div>
+            
+            <div class="container mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 relative z-10 w-full items-center">
+                
+                <!-- Left: Typography -->
+                <div class="lg:col-span-5 lg:col-start-1 flex flex-col justify-center fade-up" style="transition-delay: 0.2s;">
+                    <p class="font-body text-sm md:text-base tracking-superwide text-gold mb-6 uppercase">Global Business Consulting</p>
+                    <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl tracking-widest leading-normal mb-8 text-midnight">
+                        Win・Win・Win の<br>ビジネスを。
+                    </h1>
+                    <div class="flex items-center gap-6 mb-10">
+                        <div class="horizontal-line"></div>
+                        <p class="font-body text-sm md:text-base leading-loose max-w-sm text-charcoal">
+                            カナダとカリフォルニアで、現地に住む私が海外ビジネスの「人・会社・価値」を繋ぎます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Parallax Image (Asymmetrical) -->
+                <div class="lg:col-span-6 lg:col-start-7 h-[60vh] lg:h-[80vh] w-full parallax-wrapper offset-right fade-in" style="transition-delay: 0.5s;">
+                    <img src="https://images.unsplash.com/photo-1510414696678-2415ad8474aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
+                         alt="Vancouver City Nature" 
+                         class="parallax-img"
+                         data-speed="0.15">
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 fade-up" style="transition-delay: 1s;">
+                <span class="text-[10px] tracking-superwide uppercase text-charcoal text-vertical">Scroll</span>
+                <div class="w-[1px] h-16 bg-beige relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1/2 bg-midnight animate-[scroll_2s_ease-in-out_infinite]"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concept Section -->
+        <section id="concept" class="section-padding px-fluid bg-offwhite">
+            <div class="container mx-auto">
+                <div class="flex flex-col items-center text-center mb-20 fade-up">
+                    <div class="deco-line mb-8"></div>
+                    <span class="font-body text-xs tracking-superwide uppercase text-gold mb-4">Concept</span>
+                    <h2 class="font-heading text-3xl md:text-5xl tracking-widest text-midnight">Beyond Borders,<br>Beyond Business.</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center">
+                    <div class="lg:col-span-5 parallax-wrapper h-[50vh] lg:h-[70vh] offset-left fade-up">
+                        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80" 
+                             alt="Calm business handshake alternative (Architecture/Office)" 
+                             class="parallax-img"
+                             data-speed="0.1">
+                    </div>
+                    <div class="lg:col-span-5 lg:col-start-7 fade-up">
+                        <p class="font-body text-base md:text-lg leading-loose text-charcoal">
+                            3W Connectが目指すのは、単なるビジネスのマッチングではありません。<br><br>
+                            私たちがWinし、パートナーやクライアントがWinし、そして社会全体から見ても「Win」と言える。この「三方よし」の関係性を、国や文化の壁を越えて構築します。<br><br>
+                            長期的な信頼をベースに、すべての関係者に意味のある成功と持続的なパートナーシップをもたらします。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section id="story" class="section-padding px-fluid bg-midnight text-offwhite relative overflow-hidden">
+            <!-- Background Accent -->
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-charcoal opacity-50 z-0 skew-x-12 translate-x-32"></div>
+
+            <div class="container mx-auto relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+                    <div class="order-2 lg:order-1 fade-up">
+                        <span class="font-body text-xs tracking-superwide uppercase text-gold mb-6 block">Story & Message</span>
+                        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl tracking-widest leading-normal mb-10 text-offwhite">
+                            経済的自立は、<br>自分の未来を設計する力。
+                        </h2>
+                        <div class="font-body text-sm md:text-base leading-loose text-beige mb-12 space-y-6">
+                            <p>
+                                11歳で日本を離れ、北米という成果主義の市場で20年以上、経営の最前線に立ち続けてきました。異なる文化、異なるビジネス慣習の中で、現場、数字、交渉、組織づくりを実務として動かしてきたからこそ、見えてきた現実があります。
+                            </p>
+                            <p>
+                                国が違っても、誰もが経済的に自立していない限り、本当の意味での自由は手に入りにくい。経済力とは単なるお金ではなく、「選択権」であり、「発言力」であり、「尊厳」です。
+                            </p>
+                            <p>
+                                私は、国境を越えて活躍し、誰にも依存せずに人生を選べる状態をつくるため、世界基準で通用するビジネス構築と実行力を本気で育て、支援します。
+                            </p>
+                        </div>
+                        <a href="story.html" class="btn-primary btn-gold">
+                            代表ストーリーを読む
+                        </a>
+                    </div>
+                    
+                    <div class="order-1 lg:order-2 parallax-wrapper h-[40vh] lg:h-auto fade-up">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                             alt="Elegant business individual" 
+                             class="parallax-img"
+                             data-speed="-0.05">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section-padding px-fluid bg-offwhite">
+            <div class="container mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8">
+                    
+                    <div class="lg:col-span-5 fade-up">
+                        <span class="font-body text-xs tracking-superwide uppercase text-gold mb-4 block">Services</span>
+                        <h2 class="font-heading text-3xl md:text-4xl tracking-widest leading-normal mb-8 text-midnight">
+                            経営判断と実行を支える<br>「ビジネスコンシェルジュ」として
+                        </h2>
+                        <p class="font-body text-sm md:text-base leading-loose text-charcoal mb-10">
+                            単なる翻訳や事務代行ではありません。<br>
+                            北米ビジネスの現場を動かしてきた実務経験とネットワークを活かし、あなたの頼れるビジネスコンシェルジュ（COO的ポジション）として、次のステージへ進むための構造・意思決定を伴走しながら支えます。
+                        </p>
+                        <a href="services.html" class="btn-primary">
+                            サービス詳細を見る
+                        </a>
+                    </div>
+
+                    <div class="lg:col-span-6 lg:col-start-7 flex flex-col justify-center fade-up">
+                        <ul class="custom-list font-body text-base lg:text-lg tracking-wide text-midnight">
+                            <li>英語でのミーティング・交渉対応</li>
+                            <li>対外関係構築、パートナー交渉</li>
+                            <li>経営判断の支援</li>
+                            <li>業務設計、全体構造の最適化</li>
+                            <li>コストバランスの設計</li>
+                            <li>スタッフ教育、チーム構築サポート</li>
+                            <li>専門家（弁護士・会計士等）のネットワーク提供</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding px-fluid bg-beige relative">
+            <div class="container mx-auto text-center fade-up">
+                <div class="mb-10">
+                    <span class="inline-block w-[1px] h-16 bg-midnight mb-6"></span>
+                </div>
+                <h2 class="font-heading text-4xl md:text-6xl tracking-widest text-midnight mb-8">Ready to Connect?</h2>
+                <p class="font-body text-base md:text-lg leading-loose text-charcoal max-w-2xl mx-auto mb-12">
+                    北米での事業展開、海外進出の次のステップについて、まずはお気軽にご相談ください。
+                </p>
+                <a href="contact.html" class="btn-primary">
+                    お問い合わせ
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-midnight text-beige pt-20 pb-10 px-fluid font-body text-sm">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center border-b border-charcoal pb-10 mb-10">
+            <a href="#" class="font-heading text-2xl tracking-widest text-offwhite mb-8 md:mb-0">3W Connect</a>
+            <nav class="flex gap-8 tracking-widest uppercase text-xs">
+                <a href="#concept" class="hover:text-gold transition-colors">Concept</a>
+                <a href="about.html" class="hover:text-gold transition-colors">About</a>
+                <a href="story.html" class="hover:text-gold transition-colors">Story</a>
+                <a href="services.html" class="hover:text-gold transition-colors">Services</a>
+                <a href="contact.html" class="hover:text-gold transition-colors">Contact</a>
+            </nav>
+        </div>
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center text-xs tracking-wider text-gray-500">
+            <p>&copy; 2026 3W Connect. All rights reserved.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-beige transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-beige transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CSS Keyframes inline for simplicity -->
+    <style>
+        @keyframes scroll {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(200%); }
+        }
+    </style>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Header Scroll Effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const spans = mobileBtn.querySelectorAll('span');
+            let isMenuOpen = false;
+
+            const toggleMenu = () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileNav.classList.remove('opacity-0', 'pointer-events-none');
+                    mobileNav.classList.add('opacity-100');
+                    spans[0].style.transform = 'rotate(-45deg) translate(-5px, 6px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(45deg) translate(-5px, -6px)';
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileNav.classList.add('opacity-0', 'pointer-events-none');
+                    mobileNav.classList.remove('opacity-100');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                    document.body.style.overflow = '';
+                }
+            };
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // 3. Intersection Observer for Fade-up and Fade-in
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up, .fade-in').forEach(element => {
+                observer.observe(element);
+            });
+
+            // 4. Parallax Effect
+            const parallaxImages = document.querySelectorAll('.parallax-img');
+            
+            const animateParallax = () => {
+                parallaxImages.forEach(img => {
+                    const speed = img.getAttribute('data-speed') || 0.1;
+                    const rect = img.parentElement.getBoundingClientRect();
+                    // Calculate center of element relative to viewport
+                    const centerOffset = (rect.top + rect.height / 2) - (window.innerHeight / 2);
+                    
+                    // Only animate if element is somewhat in view
+                    if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+                        const yPos = centerOffset * speed * -1;
+                        img.style.transform = `translateY(${yPos}px)`;
+                    }
+                });
+                requestAnimationFrame(animateParallax);
+            };
+
+            // Only run parallax on desktop for better performance
+            if (window.innerWidth > 768) {
+                requestAnimationFrame(animateParallax);
+            }
+        });
+    </script>
+</body>
+</html>

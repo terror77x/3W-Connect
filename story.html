@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story & Vision | 3W Connect</title>
+    <meta name="description" content="3W Connect代表のストーリー。なぜ私は、経済的自立を支援するのか。カナダとカリフォルニアで、現地に住む私が海外ビジネスの「人・会社・価値」を繋ぎます。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&family=Noto+Serif+JP:wght@400;600&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#1A2530',
+                        charcoal: '#2C2C2C',
+                        gold: '#D4AF37',
+                        beige: '#E6E2DD',
+                        offwhite: '#FDFBF7',
+                    },
+                    fontFamily: {
+                        heading: ['"Cormorant Garamond"', '"Noto Serif JP"', 'serif'],
+                        body: ['"Inter"', '"Zen Kaku Gothic New"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widest: '.15em',
+                        superwide: '.25em'
+                    },
+                    lineHeight: {
+                        loose: '2.0',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1A2530;
+            overflow-x: hidden;
+        }
+
+        /* Fluid Typography & Spacing */
+        .px-fluid {
+            padding-left: clamp(1.5rem, 5vw, 6rem);
+            padding-right: clamp(1.5rem, 5vw, 6rem);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Parallax Image Wrapper */
+        .parallax-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        .parallax-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 130%;
+            object-fit: cover;
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        /* UI Elements */
+        .deco-line {
+            width: 1px;
+            height: 80px;
+            background-color: #D4AF37;
+            margin: 0 auto;
+        }
+
+        /* Navbar active state styling */
+        #header.scrolled {
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #E6E2DD;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        /* Editorial Styles */
+        .editorial-text p {
+            margin-bottom: 2rem;
+            text-align: justify;
+            text-justify: inter-character;
+        }
+        .editorial-text h3 {
+            margin-top: 4rem;
+            margin-bottom: 1.5rem;
+        }
+        
+    </style>
+</head>
+<body class="font-body text-midnight antialiased">
+    
+    <!-- Header -->
+    <header id="header" class="fixed w-full top-0 left-0 z-50 py-6 px-fluid flex justify-between items-center transition-all duration-500">
+        <a href="index.html" class="font-heading text-2xl tracking-widest text-midnight">3W Connect</a>
+        
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex gap-12 font-body text-xs tracking-superwide uppercase">
+            <a href="index.html#concept" class="hover:text-gold transition-colors duration-300">Concept</a>
+            <a href="about.html" class="hover:text-gold transition-colors duration-300">About</a>
+            <a href="story.html" class="text-gold transition-colors duration-300">Story</a>
+            <a href="services.html" class="hover:text-gold transition-colors duration-300">Services</a>
+            <a href="contact.html" class="hover:text-gold transition-colors duration-300">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Btn -->
+        <button id="mobile-menu-btn" class="md:hidden flex flex-col gap-[6px] focus:outline-none z-50">
+            <span class="block w-8 h-[1px] bg-midnight transition-transform duration-300 origin-right"></span>
+            <span class="block w-8 h-[1px] bg-midnight transition-opacity duration-300"></span>
+            <span class="block w-8 h-[1px] bg-midnight transition-transform duration-300 origin-right"></span>
+        </button>
+    </header>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-nav" class="fixed inset-0 bg-offwhite z-40 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+        <nav class="flex flex-col gap-10 text-center font-heading text-2xl tracking-widest">
+            <a href="index.html#concept" class="mobile-link hover:text-gold transition-colors">Concept</a>
+            <a href="about.html" class="mobile-link hover:text-gold transition-colors">About</a>
+            <a href="story.html" class="mobile-link text-gold transition-colors">Story</a>
+            <a href="services.html" class="mobile-link hover:text-gold transition-colors">Services</a>
+            <a href="contact.html" class="mobile-link hover:text-gold transition-colors">Contact</a>
+        </nav>
+    </div>
+
+    <main class="pt-32 lg:pt-48 pb-24 bg-offwhite">
+        
+        <!-- Hero Title -->
+        <div class="px-fluid mb-20 md:mb-32 text-center fade-up">
+            <span class="font-body text-xs md:text-sm tracking-superwide text-gold mb-6 block uppercase">Story & Vision</span>
+            <h1 class="font-heading text-3xl md:text-5xl lg:text-6xl tracking-widest leading-normal text-midnight max-w-4xl mx-auto">
+                なぜ私は、<br class="md:hidden">経済的自立を支援するのか
+            </h1>
+            <div class="mt-8 mb-4">
+                <div class="deco-line"></div>
+            </div>
+        </div>
+
+        <!-- Editorial Content -->
+        <div class="max-w-3xl mx-auto px-fluid md:px-0">
+            
+            <div class="editorial-text font-body text-base md:text-lg leading-loose text-charcoal fade-up">
+                
+                <h3 class="font-heading text-2xl md:text-3xl tracking-widest text-midnight !mt-0 !mb-8">11歳から続く、海外での実務と挑戦</h3>
+                <p>
+                    私は11歳で日本を離れ、その後は海外で暮らしてきました。日本の価値観を深く理解しながらも、北米という成果主義の市場で20年以上、経営の最前線に立ち続けています。現場、数字、交渉、組織づくり。それらを決して理想論ではなく、実務として動かし、結果を出してきました。
+                </p>
+
+                <h3 class="font-heading text-2xl md:text-3xl tracking-widest text-midnight pt-8">「遠慮」と「お金の制限」という現実</h3>
+                <p>
+                    異なる文化、異なるビジネス慣習の中で成果を出してきたからこそ、日本人女性が世界に出るときに直面する「遠慮」や「自己主張の壁」、そして「お金に対する無意識の制限」を、現実の問題として痛いほど理解しています。
+                </p>
+                <p>
+                    同時に、北米で求められる交渉力、自己表現力、利益へのコミットメントも熟知しています。この両方を実体験として持っていることが、私の最大の強みです。
+                </p>
+                
+            </div>
+        </div>
+
+        <!-- Visual Break 1 -->
+        <div class="w-full max-w-5xl mx-auto h-[40vh] md:h-[60vh] my-24 md:my-32 parallax-wrapper px-fluid md:px-6 fade-up">
+            <div class="relative w-full h-full overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&q=80&w=1600" 
+                     alt="Toronto Cityscape" 
+                     class="parallax-img"
+                     data-speed="0.1">
+            </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-fluid md:px-0">
+            <div class="editorial-text font-body text-base md:text-lg leading-loose text-charcoal fade-up">
+                
+                <h3 class="font-heading text-2xl md:text-3xl tracking-widest text-midnight !mt-0">忙しい中でも、自分の人生を自分で選ぶ</h3>
+                <p>
+                    現在は、子供が一人アメリカに、一人カナダで学校に通っています。子育てをしながら家庭と事業を両立させてきたからこそ、「忙しい中でも、自分の人生を自分で選ぶ」とはどういうことか、身をもって知っています。
+                </p>
+                <p>
+                    そして、20年の経営経験の中で確信したことがあります。国が違っても、文化が違っても、誰もが「経済的に自立」していない限り、本当の意味での自由は手に入りにくいということです。
+                </p>
+
+                <h3 class="font-heading text-2xl md:text-3xl tracking-widest text-midnight pt-8">経済力は「選択権」であり「尊厳」である</h3>
+                <p>
+                    多くの人が、無意識のうちに親やパートナー、あるいは組織に経済的に依存する構造の中で生きています。依存がある限り、「嫌われたくない」「関係が壊れたらどうしよう」「ここを失ったら生きていけないかもしれない」という不安が、常に意思決定に影響を与えます。
+                </p>
+                <p>
+                    それは決して能力の問題ではありません。「自分で収益を生み出す力を持っていない」という構造の問題なのです。
+                </p>
+
+                <blockquote class="my-16 pl-6 md:pl-10 py-2 border-l-[3px] border-gold font-heading text-xl md:text-2xl text-midnight leading-relaxed italic tracking-wide">
+                    収入源を自分で持つということは、人に遠慮せず、対等に交渉し、世界を舞台に挑戦できる土台を持つということです。
+                </blockquote>
+
+            </div>
+        </div>
+
+        <!-- Visual Break 2 -->
+        <div class="w-full max-w-6xl mx-auto h-[40vh] md:h-[60vh] my-24 md:my-32 parallax-wrapper px-fluid md:px-6 fade-up">
+            <div class="relative w-full h-full overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
+                     alt="Canadian Rocky Mountains Lake" 
+                     class="parallax-img"
+                     data-speed="0.1">
+            </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-fluid md:px-0">
+            <div class="editorial-text font-body text-base md:text-lg leading-loose text-charcoal fade-up flex flex-col items-center">
+                
+                <h3 class="font-heading text-2xl md:text-3xl tracking-widest text-midnight !mt-0 self-start">世界基準の力を、本気で育てる</h3>
+                <p class="self-start">
+                    経済力は単なるお金ではありません。それは「選択権」であり、「発言力」であり、「尊厳」です。私は、人が「自分の力で収益を生み出し」「国境を越えて活躍し」「誰にも依存せずに人生を選べる状態」をつくりたいと考えています。
+                </p>
+                <p class="self-start">
+                    だからこそ、グローバル視点でのビジネス構築、交渉力、実行力を重視しています。経済的自立は、人生の保険ではありません。それは、自分の未来を自分で設計できる力です。私はその力を、本気で育てたいと考えています。
+                </p>
+
+                <div class="mt-20 flex flex-col items-center">
+                    <div class="deco-line mb-10"></div>
+                    <a href="contact.html" class="inline-flex items-center justify-center font-body text-sm tracking-widest uppercase text-gold hover:text-midnight transition-colors duration-300 relative group pb-1">
+                        Contact Us
+                        <span class="absolute bottom-0 left-0 w-full h-[1px] bg-gold transform origin-left scale-x-100 group-hover:scale-x-0 transition-transform duration-300"></span>
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-midnight text-beige pt-20 pb-10 px-fluid font-body text-sm">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center border-b border-charcoal pb-10 mb-10">
+            <a href="index.html" class="font-heading text-2xl tracking-widest text-offwhite mb-8 md:mb-0">3W Connect</a>
+            <nav class="flex gap-8 tracking-widest uppercase text-xs">
+                <a href="index.html#concept" class="hover:text-gold transition-colors">Concept</a>
+                <a href="about.html" class="hover:text-gold transition-colors">About</a>
+                <a href="story.html" class="text-gold transition-colors">Story</a>
+                <a href="services.html" class="hover:text-gold transition-colors">Services</a>
+                <a href="contact.html" class="hover:text-gold transition-colors">Contact</a>
+            </nav>
+        </div>
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center text-xs tracking-wider text-gray-500">
+            <p>&copy; 2026 3W Connect. All rights reserved.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-beige transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-beige transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Header Scroll Effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const spans = mobileBtn.querySelectorAll('span');
+            let isMenuOpen = false;
+
+            const toggleMenu = () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileNav.classList.remove('opacity-0', 'pointer-events-none');
+                    mobileNav.classList.add('opacity-100');
+                    spans[0].style.transform = 'rotate(-45deg) translate(-5px, 6px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(45deg) translate(-5px, -6px)';
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileNav.classList.add('opacity-0', 'pointer-events-none');
+                    mobileNav.classList.remove('opacity-100');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                    document.body.style.overflow = '';
+                }
+            };
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // 3. Intersection Observer for Fade-up
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up').forEach(element => {
+                observer.observe(element);
+            });
+
+            // 4. Parallax Effect
+            const parallaxImages = document.querySelectorAll('.parallax-img');
+            
+            const animateParallax = () => {
+                parallaxImages.forEach(img => {
+                    const speed = img.getAttribute('data-speed') || 0.1;
+                    const rect = img.parentElement.getBoundingClientRect();
+                    const centerOffset = (rect.top + rect.height / 2) - (window.innerHeight / 2);
+                    
+                    if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+                        const yPos = centerOffset * speed * -1;
+                        img.style.transform = `translateY(${yPos}px)`;
+                    }
+                });
+                requestAnimationFrame(animateParallax);
+            };
+
+            if (window.innerWidth > 768) {
+                requestAnimationFrame(animateParallax);
+            }
+        });
+    </script>
+</body>
+</html>

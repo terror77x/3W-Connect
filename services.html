@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | 3W Connect</title>
+    <meta name="description" content="3W Connectのサービス。翻訳や事務代行ではなく「経営判断・実行の伴走者」として、ビジネスの全体構造最適化から交渉までサポートします。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&family=Noto+Serif+JP:wght@400;600&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#1A2530',
+                        charcoal: '#2C2C2C',
+                        gold: '#D4AF37',
+                        beige: '#E6E2DD',
+                        offwhite: '#FDFBF7',
+                    },
+                    fontFamily: {
+                        heading: ['"Cormorant Garamond"', '"Noto Serif JP"', 'serif'],
+                        body: ['"Inter"', '"Zen Kaku Gothic New"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widest: '.15em',
+                        superwide: '.25em'
+                    },
+                    lineHeight: {
+                        loose: '2.0',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1A2530;
+            overflow-x: hidden;
+        }
+
+        /* Fluid Typography & Spacing */
+        .px-fluid {
+            padding-left: clamp(1.5rem, 5vw, 6rem);
+            padding-right: clamp(1.5rem, 5vw, 6rem);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Parallax Image Wrapper */
+        .parallax-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        .parallax-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 130%;
+            object-fit: cover;
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        /* UI Elements */
+        .deco-line {
+            width: 1px;
+            height: 80px;
+            background-color: #D4AF37;
+            margin: 0 auto;
+        }
+
+        /* Navbar active state styling */
+        #header.scrolled {
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #E6E2DD;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        /* Custom List for Target Section */
+        .custom-list {
+            position: relative;
+            padding-left: clamp(2rem, 4vw, 3rem);
+        }
+        .custom-list::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: #E6E2DD;
+        }
+        .custom-list li {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+        .custom-list li:last-child {
+            padding-bottom: 0;
+        }
+        .custom-list li::before {
+            content: '';
+            position: absolute;
+            left: calc(-1 * clamp(2rem, 4vw, 3rem));
+            top: 1rem;
+            width: clamp(1rem, 2vw, 1.5rem);
+            height: 1px;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .custom-list li:hover::before {
+            width: calc(clamp(1rem, 2vw, 1.5rem) + 10px);
+        }
+
+        /* Service List Hover Elements */
+        .service-row {
+            transition: background-color 0.4s ease;
+        }
+        .service-row:hover {
+            background-color: #ffffff;
+        }
+        
+    </style>
+</head>
+<body class="font-body text-midnight antialiased">
+    
+    <!-- Header -->
+    <header id="header" class="fixed w-full top-0 left-0 z-50 py-6 px-fluid flex justify-between items-center transition-all duration-500">
+        <a href="index.html" class="font-heading text-2xl tracking-widest text-midnight">3W Connect</a>
+        
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex gap-12 font-body text-xs tracking-superwide uppercase">
+            <a href="index.html#concept" class="hover:text-gold transition-colors duration-300">Concept</a>
+            <a href="about.html" class="hover:text-gold transition-colors duration-300">About</a>
+            <a href="story.html" class="hover:text-gold transition-colors duration-300">Story</a>
+            <a href="services.html" class="text-gold transition-colors duration-300">Services</a>
+            <a href="contact.html" class="hover:text-gold transition-colors duration-300">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Btn -->
+        <button id="mobile-menu-btn" class="md:hidden flex flex-col gap-[6px] focus:outline-none z-50">
+            <span class="block w-8 h-[1px] bg-midnight transition-transform duration-300 origin-right"></span>
+            <span class="block w-8 h-[1px] bg-midnight transition-opacity duration-300"></span>
+            <span class="block w-8 h-[1px] bg-midnight transition-transform duration-300 origin-right"></span>
+        </button>
+    </header>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-nav" class="fixed inset-0 bg-offwhite z-40 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+        <nav class="flex flex-col gap-10 text-center font-heading text-2xl tracking-widest">
+            <a href="index.html#concept" class="mobile-link hover:text-gold transition-colors">Concept</a>
+            <a href="about.html" class="mobile-link hover:text-gold transition-colors">About</a>
+            <a href="story.html" class="mobile-link hover:text-gold transition-colors">Story</a>
+            <a href="services.html" class="mobile-link text-gold transition-colors">Services</a>
+            <a href="contact.html" class="mobile-link hover:text-gold transition-colors">Contact</a>
+        </nav>
+    </div>
+
+    <main class="pt-32 lg:pt-48 bg-offwhite pb-24">
+        
+        <!-- Hero Title -->
+        <div class="px-fluid mb-24 md:mb-32 text-center fade-up">
+            <span class="font-body text-xs md:text-sm tracking-superwide text-gold mb-6 block uppercase">Services</span>
+            <h1 class="font-heading text-3xl md:text-5xl lg:text-6xl tracking-widest leading-normal text-midnight max-w-4xl mx-auto">
+                経営判断と実行を支える<br class="md:hidden">「ビジネスコンシェルジュ」
+            </h1>
+            <div class="mt-12 mb-4">
+                <div class="deco-line"></div>
+            </div>
+        </div>
+
+        <!-- Target Section -->
+        <section class="max-w-6xl mx-auto px-fluid mb-32 md:mb-40 fade-up">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <div class="lg:col-span-5">
+                    <span class="font-body text-xs tracking-superwide uppercase text-gold mb-4 block">Target Audience</span>
+                    <h2 class="font-heading text-3xl md:text-4xl tracking-widest text-midnight mb-8">
+                        対象となるお客様
+                    </h2>
+                    <p class="font-body text-base md:text-lg leading-loose text-charcoal">
+                        なんとなく起業したい層ではなく、すでに意思決定をしており、次のステージへ進もうとしている方を想定しています。
+                    </p>
+                </div>
+                
+                <div class="lg:col-span-7 mt-8 lg:mt-6">
+                    <ul class="custom-list font-body text-base md:text-lg text-charcoal tracking-wide leading-relaxed">
+                        <li>すでに起業し、事業を運営している方</li>
+                        <li>これから起業を決断し、本気で事業を立ち上げようとしている方</li>
+                        <li>カナダ／アメリカで事業展開している、または海外進出を検討している方</li>
+                        <li>経営、チーム、資金、お金と家族のバランスに課題を感じているプロフェッショナル層</li>
+                        <li class="!pb-0">北米でキャリアやビジネスを築いている女性経営者・事業責任者</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Service Menu Section -->
+        <section class="max-w-6xl mx-auto px-fluid fade-up">
+            
+            <div class="mb-12 md:mb-20 text-center lg:text-left">
+                <span class="font-body text-xs tracking-superwide uppercase text-gold mb-4 block">Service Menu</span>
+                <h2 class="font-heading text-3xl md:text-4xl tracking-widest text-midnight mb-8">
+                    サービス領域
+                </h2>
+                <p class="font-body text-base md:text-lg leading-loose text-charcoal max-w-3xl">
+                    翻訳や事務代行ではなく、「経営判断・実行の伴走者」として、以下の領域でサポートを提供します。
+                </p>
+            </div>
+
+            <!-- Enhanced Editorial List -->
+            <div class="border-t border-gold text-midnight">
+                
+                <!-- 01 -->
+                <div class="service-row group border-b border-beige py-8 md:py-12 px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between cursor-default">
+                    <div class="flex items-center gap-6 md:gap-12 mb-4 md:mb-0 w-full">
+                        <span class="font-heading text-3xl md:text-5xl text-gold opacity-30 group-hover:opacity-100 transition-opacity duration-300 w-12 md:w-16">01</span>
+                        <h3 class="font-heading text-xl md:text-3xl tracking-widest flex-1">英語でのミーティング・交渉対応</h3>
+                        <div class="hidden md:block w-0 group-hover:w-16 h-[1px] bg-gold transition-all duration-500 origin-left"></div>
+                    </div>
+                </div>
+
+                <!-- 02 -->
+                <div class="service-row group border-b border-beige py-8 md:py-12 px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between cursor-default">
+                    <div class="flex items-center gap-6 md:gap-12 mb-4 md:mb-0 w-full">
+                        <span class="font-heading text-3xl md:text-5xl text-gold opacity-30 group-hover:opacity-100 transition-opacity duration-300 w-12 md:w-16">02</span>
+                        <h3 class="font-heading text-xl md:text-3xl tracking-widest flex-1">対外関係構築、パートナー交渉</h3>
+                        <div class="hidden md:block w-0 group-hover:w-16 h-[1px] bg-gold transition-all duration-500 origin-left"></div>
+                    </div>
+                </div>
+
+                <!-- 03 -->
+                <div class="service-row group border-b border-beige py-8 md:py-12 px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between cursor-default">
+                    <div class="flex items-center gap-6 md:gap-12 mb-4 md:mb-0 w-full">
+                        <span class="font-heading text-3xl md:text-5xl text-gold opacity-30 group-hover:opacity-100 transition-opacity duration-300 w-12 md:w-16">03</span>
+                        <h3 class="font-heading text-xl md:text-3xl tracking-widest flex-1">経営判断の支援</h3>
+                        <div class="hidden md:block w-0 group-hover:w-16 h-[1px] bg-gold transition-all duration-500 origin-left"></div>
+                    </div>
+                </div>
+
+                <!-- 04 -->
+                <div class="service-row group border-b border-beige py-8 md:py-12 px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between cursor-default">
+                    <div class="flex items-center gap-6 md:gap-12 mb-4 md:mb-0 w-full">
+                        <span class="font-heading text-3xl md:text-5xl text-gold opacity-30 group-hover:opacity-100 transition-opacity duration-300 w-12 md:w-16">04</span>
+                        <h3 class="font-heading text-xl md:text-3xl tracking-widest flex-1">業務設計、全体構造の最適化</h3>
+                        <div class="hidden md:block w-0 group-hover:w-16 h-[1px] bg-gold transition-all duration-500 origin-left"></div>
+                    </div>
+                </div>
+
+                <!-- 05 -->
+                <div class="service-row group border-b border-beige py-8 md:py-12 px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between cursor-default">
+                    <div class="flex items-center gap-6 md:gap-12 mb-4 md:mb-0 w-full">
+                        <span class="font-heading text-3xl md:text-5xl text-gold opacity-30 group-hover:opacity-100 transition-opacity duration-300 w-12 md:w-16">05</span>
+                        <h3 class="font-heading text-xl md:text-3xl tracking-widest flex-1">コストバランスの設計</h3>
+                        <div class="hidden md:block w-0 group-hover:w-16 h-[1px] bg-gold transition-all duration-500 origin-left"></div>
+                    </div>
+                </div>
+
+                <!-- 06 -->
+                <div class="service-row group border-b border-beige py-8 md:py-12 px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between cursor-default">
+                    <div class="flex items-center gap-6 md:gap-12 mb-4 md:mb-0 w-full">
+                        <span class="font-heading text-3xl md:text-5xl text-gold opacity-30 group-hover:opacity-100 transition-opacity duration-300 w-12 md:w-16">06</span>
+                        <h3 class="font-heading text-xl md:text-3xl tracking-widest flex-1">スタッフ教育、チーム構築サポート</h3>
+                        <div class="hidden md:block w-0 group-hover:w-16 h-[1px] bg-gold transition-all duration-500 origin-left"></div>
+                    </div>
+                </div>
+
+                <!-- 07 -->
+                <div class="service-row group border-b-2 border-gold py-8 md:py-12 px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between cursor-default">
+                    <div class="flex items-center gap-6 md:gap-12 mb-4 md:mb-0 w-full">
+                        <span class="font-heading text-3xl md:text-5xl text-gold opacity-30 group-hover:opacity-100 transition-opacity duration-300 w-12 md:w-16">07</span>
+                        <h3 class="font-heading text-xl md:text-3xl tracking-widest flex-1">弁護士、会計士などのプロフェッショナル紹介</h3>
+                        <div class="hidden md:block w-0 group-hover:w-16 h-[1px] bg-gold transition-all duration-500 origin-left"></div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-20 flex flex-col items-center">
+                <a href="contact.html" class="inline-flex items-center justify-center font-body text-sm tracking-widest uppercase text-midnight border border-midnight hover:bg-midnight hover:text-offwhite transition-colors duration-300 px-12 py-5">
+                    無料相談を申し込む
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-midnight text-beige pt-20 pb-10 px-fluid font-body text-sm">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center border-b border-charcoal pb-10 mb-10">
+            <a href="index.html" class="font-heading text-2xl tracking-widest text-offwhite mb-8 md:mb-0">3W Connect</a>
+            <nav class="flex gap-8 tracking-widest uppercase text-xs border-0">
+                <a href="index.html#concept" class="hover:text-gold transition-colors">Concept</a>
+                <a href="about.html" class="hover:text-gold transition-colors">About</a>
+                <a href="story.html" class="hover:text-gold transition-colors">Story</a>
+                <a href="services.html" class="text-gold transition-colors">Services</a>
+                <a href="contact.html" class="hover:text-gold transition-colors">Contact</a>
+            </nav>
+        </div>
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center text-xs tracking-wider text-gray-500">
+            <p>&copy; 2026 3W Connect. All rights reserved.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-beige transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-beige transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Header Scroll Effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const spans = mobileBtn.querySelectorAll('span');
+            let isMenuOpen = false;
+
+            const toggleMenu = () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileNav.classList.remove('opacity-0', 'pointer-events-none');
+                    mobileNav.classList.add('opacity-100');
+                    spans[0].style.transform = 'rotate(-45deg) translate(-5px, 6px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(45deg) translate(-5px, -6px)';
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileNav.classList.add('opacity-0', 'pointer-events-none');
+                    mobileNav.classList.remove('opacity-100');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                    document.body.style.overflow = '';
+                }
+            };
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // 3. Intersection Observer for Fade-up
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
